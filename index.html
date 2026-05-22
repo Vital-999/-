@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Моя любимая</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial;
+    color: white;
+    overflow-x: hidden;
+    background: radial-gradient(circle at 20% 30%, #0f2027, #000);
+}
+
+/* КРАСИВЫЙ НЕОНОВЫЙ ФОН */
+body::before {
+    content: "";
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background:
+        radial-gradient(circle at 70% 30%, rgba(0,255,255,0.3), transparent 40%),
+        radial-gradient(circle at 30% 70%, rgba(255,0,255,0.3), transparent 40%),
+        radial-gradient(circle at 50% 50%, rgba(0,255,150,0.2), transparent 50%);
+    
+    filter: blur(80px);
+    z-index: -1;
+    animation: moveLights 10s infinite alternate ease-in-out;
+}
+
+@keyframes moveLights {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(-50px, 50px) scale(1.2); }
+}
+
+/* ЗАГОЛОВОК */
+.neon-text {
+    text-align: center;
+    padding: 40px;
+    font-size: 48px;
+    font-weight: bold;
+
+    text-shadow:
+        0 0 10px #ff4d6d,
+        0 0 20px #ff4d6d,
+        0 0 40px #ff99ac,
+        0 0 80px #ff4d6d;
+
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 10px #ff4d6d; }
+    to {
+        text-shadow:
+        0 0 20px #ff99ac,
+        0 0 40px #ff4d6d,
+        0 0 80px #ff4d6d;
+    }
+}
+
+/* ГАЛЕРЕЯ */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    padding: 40px;
+}
+
+/* КАРТОЧКА */
+.card {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+/* КАРТИНКА */
+.card img {
+    width: 100%;
+    height: 450px;
+    object-fit: cover;
+    display: block;
+    transition: 0.5s;
+}
+
+/* ХОВЕР */
+.card:hover img {
+    transform: scale(1.1);
+    filter: brightness(1.2);
+}
+
+/* ТЕКСТ */
+.caption {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    padding: 25px;
+
+    text-align: center;
+    font-size: 30px;
+    font-weight: bold;
+    line-height: 1.4;
+
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(8px);
+
+    opacity: 0;
+    transform: translateY(100%);
+    transition: 0.4s;
+
+    text-shadow:
+        0 0 10px #ff4d6d,
+        0 0 20px #ff4d6d;
+}
+
+/* ПОЯВЛЕНИЕ */
+.card:hover .caption {
+    opacity: 1;
+    transform: translateY(0);
+}
+</style>
+
+</head>
+
+<body>
+
+<header class="neon-text">💖 МОЯ ЛЮБИМАЯ 💖</header>
+
+<div class="gallery">
+
+    <div class="card">
+        <img src="фото 1.jpeg">
+        <div class="caption">
+            Ты самая<br>красивая ✨
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="фото 2.jpeg">
+        <div class="caption">
+            С тобой<br>всегда тепло 💕
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="фото  3.jpeg">
+        <div class="caption">
+            Ты — мое<br>счастье ❤️
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>
